@@ -64,11 +64,12 @@ public class GiftInspectUI : MonoBehaviour
         bool canOpen = giftManager.CanOpen(gift);
         openButton.interactable = gift.HasGuessed && canOpen;
 
-        if (!canOpen)
-            subtitles.Show(Speaker.Player, lockedThought);
-
         panel.SetActive(true);
         SetPlayerControl(false);
+
+        // Subtitles can only be shown once the panel is active (typing uses a coroutine).
+        if (!canOpen)
+            subtitles.Show(Speaker.Player, lockedThought);
     }
 
     public void Close()
