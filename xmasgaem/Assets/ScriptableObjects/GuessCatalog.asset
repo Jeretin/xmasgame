@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce50a32c2406ea54b81d66cb52dc02b8, type: 3}
+  m_Name: GuessCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::GuessCatalog
+  options:
+  - {fileID: 11400000, guid: 16593673f14648443b9293fdb642ff6e, type: 2}
+  - {fileID: 11400000, guid: eb3d9b8e20ac1c5428a16859bfb3f278, type: 2}
+  - {fileID: 11400000, guid: 33bda45b5c795e84e8921f4826ae73c0, type: 2}
+  - {fileID: 11400000, guid: 3502329d110e08d4e9962f93b9444ca6, type: 2}
+  - {fileID: 11400000, guid: 095df1cf6bd27c84689cf5652aba6c79, type: 2}
+  - {fileID: 11400000, guid: 6e5e9fec114da244586ba04671a15dac, type: 2}
+  - {fileID: 11400000, guid: ae0e58bf8766d5d49b7a97e25420516b, type: 2}
+  - {fileID: 11400000, guid: 51ae1ac6bfd8b5842b50b1a562f5d41e, type: 2}
+  - {fileID: 11400000, guid: 7736cec9430a08c4c94308f1ec24148e, type: 2}
+  - {fileID: 11400000, guid: 9be472adb8986c7409711c995ca61cbb, type: 2}
+  - {fileID: 11400000, guid: bdfde27fe05068e4ca38ba3b60e2455d, type: 2}
+  - {fileID: 11400000, guid: c1cdc5c7b8dc34b47b1a0c7519306a6c, type: 2}
+  - {fileID: 11400000, guid: 3bdb92ea4b230054aadf147a5caf6cce, type: 2}
+  - {fileID: 11400000, guid: b8212454be183334e80726f100608822, type: 2}
+  - {fileID: 11400000, guid: cec0d9f2beb4b2d439badd67b4b98cea, type: 2}

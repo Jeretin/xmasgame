@@ -37,6 +37,11 @@ public class FirstPersonController : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+
+        // Stop horizontal movement so the player doesn't keep sliding while disabled.
+        moveInput = Vector2.zero;
+        if (rb != null)
+            rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
     }
 
     private void Update()
