@@ -9,6 +9,10 @@ public class GiftInspectUI : MonoBehaviour
     [SerializeField] private SubtitleDisplay subtitles;
     [SerializeField] private Button openButton;
 
+    [Header("Gifts")]
+    [SerializeField] private GiftManager giftManager;
+    [SerializeField, TextArea] private string lockedThought = "Säästän tämän viimeiseksi.";
+
     [Header("Guessing")]
     [SerializeField] private GuessCatalog catalog;
     [SerializeField] private GuessButton guessButtonPrefab;
@@ -34,7 +38,11 @@ public class GiftInspectUI : MonoBehaviour
         if (playerInteractor == null)
             playerInteractor = FindAnyObjectByType<PlayerInteractor>();
 
+        if (giftManager == null)
+            giftManager = FindAnyObjectByType<GiftManager>();
+
         exitButton.onClick.AddListener(Close);
+        openButton.onClick.AddListener(OpenCurrentGift);
         weightButton.onClick.AddListener(() => ShowThought(CurrentGift.Data.WeightThought));
         shakeButton.onClick.AddListener(() => ShowThought(CurrentGift.Data.ShakeThought));
         squeezeButton.onClick.AddListener(() => ShowThought(CurrentGift.Data.SqueezeThought));
@@ -53,7 +61,11 @@ public class GiftInspectUI : MonoBehaviour
         subtitles.Clear();
 
         // The gift remembers if it has been guessed, so a returning player can open it right away.
-        openButton.interactable = gift.HasGuessed;
+        bool canOpen = giftManager.CanOpen(gift);
+        openButton.interactable = gift.HasGuessed && canOpen;
+
+        if (!canOpen)
+            subtitles.Show(Speaker.Player, lockedThought);
 
         panel.SetActive(true);
         SetPlayerControl(false);
@@ -82,7 +94,14 @@ public class GiftInspectUI : MonoBehaviour
     {
         subtitles.Show(Speaker.Grandma, option.GrandmaReaction);
         CurrentGift.MarkGuessed();
-        openButton.interactable = true;
+        openButton.interactable = giftManager.CanOpen(CurrentGift);
+    }
+
+    private void OpenCurrentGift()
+    {
+        // The opening animation comes later; for now the gift opens and the view closes.
+        giftManager.OpenGift(CurrentGift);
+        Close();
     }
 
     private void ShowThought(string thought)

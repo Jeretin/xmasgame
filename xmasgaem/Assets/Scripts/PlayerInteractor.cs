@@ -32,10 +32,12 @@ public class PlayerInteractor : MonoBehaviour
     {
         Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
 
-        if (Physics.Raycast(ray, out RaycastHit hit, interactDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
-            return hit.collider.GetComponentInParent<Interactable>();
+        if (!Physics.Raycast(ray, out RaycastHit hit, interactDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            return null;
 
-        return null;
+        // Disabled interactables (e.g. opened gifts) are ignored.
+        Interactable interactable = hit.collider.GetComponentInParent<Interactable>();
+        return interactable != null && interactable.enabled ? interactable : null;
     }
 
     private void SetTarget(Interactable target)

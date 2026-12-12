@@ -37,5 +37,8 @@ public class Gift : MonoBehaviour
     public void MarkOpened()
     {
         IsOpened = true;
+
+        // An opened gift can no longer be inspected.
+        GetComponent<Interactable>().enabled = false;
     }
 }
