@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Cat
   m_EditorClassIdentifier: Assembly-CSharp::GiftData
   contents: {fileID: 11400000, guid: ae0e58bf8766d5d49b7a97e25420516b, type: 2}
-  weightThought: Light weighted comparing to it's size
-  shakeThought: Nothing
-  squeezeThought: 'Feels soft and flexible '
-  isFinal: 0
+  weightThought: The weight feels inbalanced
+  shakeThought: I probably shouldn't shake this...
+  squeezeThought: Nothing
+  isFinal: 1
