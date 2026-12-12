@@ -6,6 +6,18 @@ public class GiftInspectUI : MonoBehaviour
     [Header("UI")]
     [SerializeField] private GameObject panel;
     [SerializeField] private Button exitButton;
+    [SerializeField] private SubtitleDisplay subtitles;
+    [SerializeField] private Button openButton;
+
+    [Header("Guessing")]
+    [SerializeField] private GuessCatalog catalog;
+    [SerializeField] private GuessButton guessButtonPrefab;
+    [SerializeField] private Transform guessList;
+
+    [Header("Examine Buttons")]
+    [SerializeField] private Button weightButton;
+    [SerializeField] private Button shakeButton;
+    [SerializeField] private Button squeezeButton;
 
     [Header("Player")]
     [SerializeField] private FirstPersonController playerController;
@@ -23,6 +35,11 @@ public class GiftInspectUI : MonoBehaviour
             playerInteractor = FindAnyObjectByType<PlayerInteractor>();
 
         exitButton.onClick.AddListener(Close);
+        weightButton.onClick.AddListener(() => ShowThought(CurrentGift.Data.WeightThought));
+        shakeButton.onClick.AddListener(() => ShowThought(CurrentGift.Data.ShakeThought));
+        squeezeButton.onClick.AddListener(() => ShowThought(CurrentGift.Data.SqueezeThought));
+
+        CreateGuessButtons();
 
         if (!IsOpen)
             panel.SetActive(false);
@@ -33,6 +50,10 @@ public class GiftInspectUI : MonoBehaviour
         //if (IsOpen) return;
 
         CurrentGift = gift;
+        subtitles.Clear();
+
+        // The gift remembers if it has been guessed, so a returning player can open it right away.
+        openButton.interactable = gift.HasGuessed;
 
         panel.SetActive(true);
         SetPlayerControl(false);
@@ -43,8 +64,30 @@ public class GiftInspectUI : MonoBehaviour
         if (!IsOpen) return;
 
         CurrentGift = null;
+        subtitles.Clear();
         panel.SetActive(false);
         SetPlayerControl(true);
+    }
+
+    private void CreateGuessButtons()
+    {
+        foreach (GuessOption option in catalog.Options)
+        {
+            GuessButton button = Instantiate(guessButtonPrefab, guessList);
+            button.Setup(option, OnGuess);
+        }
+    }
+
+    private void OnGuess(GuessOption option)
+    {
+        subtitles.Show(Speaker.Grandma, option.GrandmaReaction);
+        CurrentGift.MarkGuessed();
+        openButton.interactable = true;
+    }
+
+    private void ShowThought(string thought)
+    {
+        subtitles.Show(Speaker.Player, thought);
     }
 
     private void SetPlayerControl(bool enabled)

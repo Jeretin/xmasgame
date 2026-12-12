@@ -119,6 +119,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &302639366 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7266260877641014192, guid: 4905c7d76dbf07243bf45555c2322ab9, type: 3}
+  m_PrefabInstance: {fileID: 1455351357265977748}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!114 &377327586 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4572157490180575103, guid: 4905c7d76dbf07243bf45555c2322ab9, type: 3}
@@ -257,6 +268,11 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!224 &457561167 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5430316773243802758, guid: 4905c7d76dbf07243bf45555c2322ab9, type: 3}
+  m_PrefabInstance: {fileID: 1455351357265977748}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &489785966
 GameObject:
   m_ObjectHideFlags: 0
@@ -381,17 +397,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &958179381 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1195258055392476639, guid: 4905c7d76dbf07243bf45555c2322ab9, type: 3}
-  m_PrefabInstance: {fileID: 1455351357265977748}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1001 &1017155600
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -954,14 +959,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: GiftUI
       objectReference: {fileID: 0}
-    - target: {fileID: 2302137524423557775, guid: 4905c7d76dbf07243bf45555c2322ab9, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 4572157490180575103, guid: 4905c7d76dbf07243bf45555c2322ab9, type: 3}
-      propertyPath: exitButton
+      propertyPath: catalog
       value: 
-      objectReference: {fileID: 958179381}
+      objectReference: {fileID: 11400000, guid: 0e463c83e24483441865ccd8d0fa83b8, type: 2}
+    - target: {fileID: 4572157490180575103, guid: 4905c7d76dbf07243bf45555c2322ab9, type: 3}
+      propertyPath: guessList
+      value: 
+      objectReference: {fileID: 457561167}
+    - target: {fileID: 4572157490180575103, guid: 4905c7d76dbf07243bf45555c2322ab9, type: 3}
+      propertyPath: openButton
+      value: 
+      objectReference: {fileID: 302639366}
     - target: {fileID: 4572157490180575103, guid: 4905c7d76dbf07243bf45555c2322ab9, type: 3}
       propertyPath: playerController
       value: 
@@ -970,6 +979,10 @@ PrefabInstance:
       propertyPath: playerInteractor
       value: 
       objectReference: {fileID: 1205219601}
+    - target: {fileID: 4572157490180575103, guid: 4905c7d76dbf07243bf45555c2322ab9, type: 3}
+      propertyPath: guessButtonPrefab
+      value: 
+      objectReference: {fileID: -79405384855719545, guid: 35c254b623227004b9933935bceb5ac8, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
