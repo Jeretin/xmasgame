@@ -1,18 +1,26 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 
 public class GiftManager : MonoBehaviour
 {
-    [SerializeField] private UnityEvent onAllGiftsOpened;
+    // Filled in order: the first claimed gift goes to the first slot, and so on.
+    [SerializeField] private List<Transform> claimSlots = new List<Transform>();
+    [SerializeField, FormerlySerializedAs("onAllGiftsOpened")] private UnityEvent onAllGiftsClaimed;
 
     private Gift[] gifts;
 
     public int OpenedCount { get; private set; }
+    public int ClaimedCount { get; private set; }
     public int TotalCount => gifts.Length;
 
     private void Awake()
     {
         gifts = FindObjectsByType<Gift>(FindObjectsSortMode.None);
+
+        if (claimSlots.Count < gifts.Length)
+            Debug.LogWarning($"GiftManager has {claimSlots.Count} claim slots for {gifts.Length} gifts.", this);
     }
 
     public bool CanOpen(Gift gift)
@@ -37,8 +45,22 @@ public class GiftManager : MonoBehaviour
         gift.MarkOpened();
         OpenedCount++;
         Debug.Log($"Opened {gift.name} ({OpenedCount}/{TotalCount})", gift);
+    }
 
-        if (OpenedCount == TotalCount)
-            onAllGiftsOpened.Invoke();
+    // Marks the gift claimed and returns the slot it should move to (null if there are no slots left).
+    public Transform ClaimGift(Gift gift)
+    {
+        if (gift.IsClaimed) return null;
+
+        Transform slot = ClaimedCount < claimSlots.Count ? claimSlots[ClaimedCount] : null;
+
+        gift.MarkClaimed();
+        ClaimedCount++;
+        Debug.Log($"Claimed {gift.name} ({ClaimedCount}/{TotalCount})", gift);
+
+        if (ClaimedCount == TotalCount)
+            onAllGiftsClaimed.Invoke();
+
+        return slot;
     }
 }

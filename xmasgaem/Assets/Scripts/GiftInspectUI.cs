@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,6 +10,9 @@ public class GiftInspectUI : MonoBehaviour
     [SerializeField] private Button exitButton;
     [SerializeField] private SubtitleDisplay subtitles;
     [SerializeField] private Button openButton;
+    [SerializeField] private TMP_Text openButtonLabel;
+    [SerializeField] private string openText = "Open";
+    [SerializeField] private string claimText = "Claim";
 
     [Header("Gifts")]
     [SerializeField] private GiftManager giftManager;
@@ -26,6 +31,9 @@ public class GiftInspectUI : MonoBehaviour
     [Header("Player")]
     [SerializeField] private FirstPersonController playerController;
     [SerializeField] private PlayerInteractor playerInteractor;
+    [SerializeField] private GiftHolder giftHolder;
+
+    private readonly List<Button> guessButtons = new List<Button>();
 
     public Gift CurrentGift { get; private set; }
     public bool IsOpen => CurrentGift != null;
@@ -41,8 +49,14 @@ public class GiftInspectUI : MonoBehaviour
         if (giftManager == null)
             giftManager = FindAnyObjectByType<GiftManager>();
 
-        exitButton.onClick.AddListener(Close);
-        openButton.onClick.AddListener(OpenCurrentGift);
+        if (giftHolder == null)
+            giftHolder = FindAnyObjectByType<GiftHolder>();
+
+        if (openButtonLabel == null)
+            openButtonLabel = openButton.GetComponentInChildren<TMP_Text>();
+
+        exitButton.onClick.AddListener(OnExitButton);
+        openButton.onClick.AddListener(OnOpenButton);
         weightButton.onClick.AddListener(() => ShowThought(CurrentGift.Data.WeightThought));
         shakeButton.onClick.AddListener(() => ShowThought(CurrentGift.Data.ShakeThought));
         squeezeButton.onClick.AddListener(() => ShowThought(CurrentGift.Data.SqueezeThought));
@@ -63,23 +77,53 @@ public class GiftInspectUI : MonoBehaviour
         // The gift remembers if it has been guessed, so a returning player can open it right away.
         bool canOpen = giftManager.CanOpen(gift);
         openButton.interactable = gift.HasGuessed && canOpen;
+        exitButton.interactable = true;
+        SetExamineAndGuessInteractable(true);
 
         panel.SetActive(true);
+
+        // Set after activation: on the first open the label is found in Awake.
+        openButtonLabel.text = openText;
         SetPlayerControl(false);
+        giftHolder.Hold(gift);
 
         // Subtitles can only be shown once the panel is active (typing uses a coroutine).
         if (!canOpen)
             subtitles.Show(Speaker.Player, lockedThought);
     }
 
+    // Closes the view without opening; the gift goes back where it was.
     public void Close()
     {
         if (!IsOpen) return;
 
+        giftHolder.Release();
+        HideView();
+    }
+
+    private void HideView()
+    {
         CurrentGift = null;
         subtitles.Clear();
         panel.SetActive(false);
         SetPlayerControl(true);
+    }
+
+    private void OnOpenButton()
+    {
+        if (CurrentGift.IsOpened)
+            Claim();
+        else
+            OpenCurrentGift();
+    }
+
+    // Once the gift is open, the exit button claims it too.
+    private void OnExitButton()
+    {
+        if (CurrentGift.IsOpened)
+            Claim();
+        else
+            Close();
     }
 
     private void CreateGuessButtons()
@@ -88,6 +132,7 @@ public class GiftInspectUI : MonoBehaviour
         {
             GuessButton button = Instantiate(guessButtonPrefab, guessList);
             button.Setup(option, OnGuess);
+            guessButtons.Add(button.GetComponent<Button>());
         }
     }
 
@@ -100,9 +145,44 @@ public class GiftInspectUI : MonoBehaviour
 
     private void OpenCurrentGift()
     {
-        // The opening animation comes later; for now the gift opens and the view closes.
+        // The gift stays in hand so the opening animation plays in front of the player.
+        // Every button stays locked until the animation has finished.
         giftManager.OpenGift(CurrentGift);
-        Close();
+        openButtonLabel.text = claimText;
+        openButton.interactable = false;
+        exitButton.interactable = false;
+        SetExamineAndGuessInteractable(false);
+
+        CurrentGift.OpenAnimationFinished += OnOpenAnimationFinished;
+    }
+
+    private void OnOpenAnimationFinished()
+    {
+        CurrentGift.OpenAnimationFinished -= OnOpenAnimationFinished;
+        openButton.interactable = true;
+        exitButton.interactable = true;
+    }
+
+    private void Claim()
+    {
+        Transform slot = giftManager.ClaimGift(CurrentGift);
+
+        if (slot != null)
+            giftHolder.ReleaseTo(slot);
+        else
+            giftHolder.Release();
+
+        HideView();
+    }
+
+    private void SetExamineAndGuessInteractable(bool interactable)
+    {
+        weightButton.interactable = interactable;
+        shakeButton.interactable = interactable;
+        squeezeButton.interactable = interactable;
+
+        foreach (Button button in guessButtons)
+            button.interactable = interactable;
     }
 
     private void ShowThought(string thought)
