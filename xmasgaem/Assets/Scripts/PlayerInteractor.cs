@@ -6,6 +6,7 @@ public class PlayerInteractor : MonoBehaviour
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private float interactDistance = 2.5f;
     [SerializeField] private Key interactKey = Key.E;
+    [SerializeField] private bool interactWithLeftClick = true;
 
     private Interactable currentTarget;
 
@@ -24,8 +25,15 @@ public class PlayerInteractor : MonoBehaviour
     {
         SetTarget(FindTarget());
 
-        if (currentTarget != null && Keyboard.current != null && Keyboard.current[interactKey].wasPressedThisFrame)
+        if (currentTarget != null && InteractPressed())
             currentTarget.Interact();
+    }
+
+    private bool InteractPressed()
+    {
+        bool keyPressed = Keyboard.current != null && Keyboard.current[interactKey].wasPressedThisFrame;
+        bool clickPressed = interactWithLeftClick && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+        return keyPressed || clickPressed;
     }
 
     private Interactable FindTarget()
