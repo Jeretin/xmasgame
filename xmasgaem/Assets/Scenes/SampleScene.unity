@@ -1376,6 +1376,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 302639366}
     - target: {fileID: 4572157490180575103, guid: 4905c7d76dbf07243bf45555c2322ab9, type: 3}
+      propertyPath: lockedThought
+      value: I'll save this last
+      objectReference: {fileID: 0}
+    - target: {fileID: 4572157490180575103, guid: 4905c7d76dbf07243bf45555c2322ab9, type: 3}
       propertyPath: playerController
       value: 
       objectReference: {fileID: 1205219600}
@@ -1448,10 +1452,6 @@ PrefabInstance:
       propertyPath: inspectUI
       value: 
       objectReference: {fileID: 377327586}
-    - target: {fileID: 9056227914826062553, guid: 986bfa16daf7aeb47934bc028a8823a6, type: 3}
-      propertyPath: focusScaleMultiplier
-      value: 1.5
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

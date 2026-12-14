@@ -32,6 +32,23 @@ public class GiftHolder : MonoBehaviour
         StartMove(transform.position, transform.rotation, null);
     }
 
+    // Replaces the held object, e.g. the package with the content that came out of it.
+    // The new object stays where it is; releasing it later moves it as usual.
+    public void SwapHeld(Transform newHeld)
+    {
+        if (heldGift == null || isReturning) return;
+
+        // The move into the hand must not continue with the new object.
+        if (moveRoutine != null)
+        {
+            StopCoroutine(moveRoutine);
+            moveRoutine = null;
+        }
+
+        heldGift = newHeld;
+        SetPhysicsEnabled(false);
+    }
+
     // Puts the gift back where it was picked up.
     public void Release()
     {

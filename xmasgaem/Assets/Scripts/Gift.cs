@@ -15,9 +15,15 @@ public class Gift : MonoBehaviour
     // Safety net: if the state is never reached or finished, continue anyway so the player is not stuck.
     [SerializeField] private float openAnimationTimeout = 5f;
 
+    [Header("Content")]
+    // Empty child inside the package where the content appears. Uses the gift itself if empty.
+    [SerializeField] private Transform contentSocket;
+
     private Animator animator;
 
     public GiftData Data => data;
+    // The spawned content, or null if the gift has no content prefab or is not open yet.
+    public Transform Content { get; private set; }
     public bool HasGuessed { get; private set; }
     public bool IsOpened { get; private set; }
     public bool IsOpenAnimationFinished { get; private set; }
@@ -61,8 +67,25 @@ public class Gift : MonoBehaviour
         // An opened gift can no longer be inspected.
         GetComponent<Interactable>().enabled = false;
 
+        SpawnContent();
         animator.SetTrigger(OpenTrigger);
         StartCoroutine(WaitForOpenAnimation());
+    }
+
+    // The content is created inside the closed package, so it is revealed as the lid opens.
+    private void SpawnContent()
+    {
+        if (data.ContentPrefab == null) return;
+
+        Transform socket = contentSocket != null ? contentSocket : transform;
+        Content = Instantiate(data.ContentPrefab, socket).transform;
+
+        // The gift is in the player's hand: the content must not push the player or fall.
+        foreach (Collider collider in Content.GetComponentsInChildren<Collider>())
+            collider.enabled = false;
+
+        foreach (Rigidbody body in Content.GetComponentsInChildren<Rigidbody>())
+            body.isKinematic = true;
     }
 
     private IEnumerator WaitForOpenAnimation()
@@ -87,7 +110,18 @@ public class Gift : MonoBehaviour
         }
 
         IsOpenAnimationFinished = true;
+
+        // Free the content from the package so it stays when the package disappears.
+        if (Content != null)
+            Content.SetParent(null, true);
+
+        // Listeners (the inspect view) take the content into hand here.
         OpenAnimationFinished?.Invoke();
+
+        // Hide rather than destroy: the Gift component keeps its state for GiftManager.
+        // This stops this coroutine, so it must be the last step.
+        if (Content != null)
+            gameObject.SetActive(false);
     }
 
     public void MarkClaimed()
