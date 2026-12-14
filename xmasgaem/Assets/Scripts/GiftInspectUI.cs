@@ -16,7 +16,7 @@ public class GiftInspectUI : MonoBehaviour
 
     [Header("Gifts")]
     [SerializeField] private GiftManager giftManager;
-    [SerializeField, TextArea] private string lockedThought = "Säästän tämän viimeiseksi.";
+    [SerializeField, TextArea] private string lockedThought = "I'll open this last";
 
     [Header("Guessing")]
     [SerializeField] private GuessCatalog catalog;
@@ -159,6 +159,11 @@ public class GiftInspectUI : MonoBehaviour
     private void OnOpenAnimationFinished()
     {
         CurrentGift.OpenAnimationFinished -= OnOpenAnimationFinished;
+
+        // The package is about to disappear; the content takes its place in hand.
+        if (CurrentGift.Content != null)
+            giftHolder.SwapHeld(CurrentGift.Content);
+
         openButton.interactable = true;
         exitButton.interactable = true;
     }

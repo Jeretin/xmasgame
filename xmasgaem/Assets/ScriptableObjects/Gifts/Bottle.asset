@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b771bfde636f794fbfbf9004ea3c7d8, type: 3}
   m_Name: Bottle
   m_EditorClassIdentifier: Assembly-CSharp::GiftData
-  contents: {fileID: 11400000, guid: ae0e58bf8766d5d49b7a97e25420516b, type: 2}
+  contentPrefab: {fileID: 6752786176122560106, guid: 645258c066281e442a99120dcf755f11, type: 3}
   weightThought: This isn't very heavy
   shakeThought: Rattles
   squeezeThought: It's hard
