@@ -106,7 +106,9 @@ public class GiftInspectUI : MonoBehaviour
         CurrentGift = null;
         subtitles.Clear();
         panel.SetActive(false);
-        SetPlayerControl(true);
+
+        // After the last claim the ending takes over and the player never gets control back.
+        SetPlayerControl(!giftManager.AllClaimed);
     }
 
     private void OnOpenButton()

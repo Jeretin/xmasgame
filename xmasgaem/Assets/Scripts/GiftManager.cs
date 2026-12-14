@@ -14,6 +14,7 @@ public class GiftManager : MonoBehaviour
     public int OpenedCount { get; private set; }
     public int ClaimedCount { get; private set; }
     public int TotalCount => gifts.Length;
+    public bool AllClaimed => ClaimedCount == TotalCount;
 
     private void Awake()
     {
@@ -58,7 +59,7 @@ public class GiftManager : MonoBehaviour
         ClaimedCount++;
         Debug.Log($"Claimed {gift.name} ({ClaimedCount}/{TotalCount})", gift);
 
-        if (ClaimedCount == TotalCount)
+        if (AllClaimed)
             onAllGiftsClaimed.Invoke();
 
         return slot;
