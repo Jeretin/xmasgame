@@ -13,6 +13,11 @@ public class SubtitleDisplay : MonoBehaviour
     [SerializeField] private TMP_Text text;
     [SerializeField] private float charactersPerSecond = 40f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip childVoice;
+    [SerializeField] private AudioClip grandmaVoice;
+
     [Header("Speaker Colors")]
     [SerializeField] private Color playerColor = new Color(0.8f, 0.8f, 0.8f);
     [SerializeField] private Color grandmaColor = Color.white;
@@ -45,6 +50,10 @@ public class SubtitleDisplay : MonoBehaviour
         float delay = 1f / charactersPerSecond;
         for (int visible = 1; visible <= totalCharacters; visible++)
         {
+            audioSource.pitch = Random.Range(0.9f, 1.1f);
+            audioSource.clip = text.color == grandmaColor ? grandmaVoice : childVoice;
+            audioSource.PlayOneShot(audioSource.clip);
+
             yield return new WaitForSeconds(delay);
             text.maxVisibleCharacters = visible;
         }
