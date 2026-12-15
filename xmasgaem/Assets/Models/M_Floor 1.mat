@@ -34,10 +34,12 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
-    m_Floats: []
+    m_Floats:
+    - _Metallic: 0
+    - _Smoothness: 0
     m_Colors:
-    - _BaseColor: {r: 0.2830189, g: 0.2711756, b: 0.252314, a: 1}
-    - _Color: {r: 0.28301886, g: 0.27117556, b: 0.25231397, a: 1}
+    - _BaseColor: {r: 0.1333333, g: 0.1568627, b: 0.18823528, a: 1}
+    - _Color: {r: 0.13333327, g: 0.15686268, b: 0.18823525, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &2980266345035528018
