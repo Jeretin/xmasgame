@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e214edc94ce433459366eeb04e48bb4, type: 3}
   m_Name: GuessOption 9
   m_EditorClassIdentifier: Assembly-CSharp::GuessOption
-  displayName: Christhmas decoration
+  displayName: Christmas decoration
   grandmaReaction: We do have room on the tree...

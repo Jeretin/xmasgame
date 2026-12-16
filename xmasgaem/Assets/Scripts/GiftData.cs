@@ -10,6 +10,8 @@ public class GiftData : ScriptableObject
     [SerializeField, TextArea] private string weightThought;
     [SerializeField, TextArea] private string shakeThought;
     [SerializeField, TextArea] private string squeezeThought;
+    [Tooltip("Said when the gift has been opened and its content is in hand. Leave empty for no line.")]
+    [SerializeField, TextArea] private string openedThought;
 
     [Header("Order")]
     [SerializeField] private bool isFinal;
@@ -24,6 +26,7 @@ public class GiftData : ScriptableObject
     public string WeightThought => weightThought;
     public string ShakeThought => shakeThought;
     public string SqueezeThought => squeezeThought;
+    public string OpenedThought => openedThought;
     public bool IsFinal => isFinal;
     public bool KeepContentRotation => keepContentRotation;
     public bool PlaceBottomOnSlot => placeBottomOnSlot;

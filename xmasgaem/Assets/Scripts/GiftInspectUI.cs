@@ -205,6 +205,10 @@ public class GiftInspectUI : MonoBehaviour
             SetRotateHintVisible(!hasLearnedRotation);
         }
 
+        // The player reacts to what came out of the package.
+        if (!string.IsNullOrEmpty(CurrentGift.Data.OpenedThought))
+            ShowThought(CurrentGift.Data.OpenedThought);
+
         openButton.interactable = true;
         exitButton.interactable = true;
     }

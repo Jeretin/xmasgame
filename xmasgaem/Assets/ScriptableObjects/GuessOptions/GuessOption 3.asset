@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: GuessOption 3
   m_EditorClassIdentifier: Assembly-CSharp::GuessOption
   displayName: Wool socks
-  grandmaReaction: TBA
+  grandmaReaction: When was the last time I knitted wool socks?
