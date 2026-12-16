@@ -58,8 +58,18 @@ public class GiftInspectUI : MonoBehaviour
         exitButton.onClick.AddListener(OnExitButton);
         openButton.onClick.AddListener(OnOpenButton);
         weightButton.onClick.AddListener(() => ShowThought(CurrentGift.Data.WeightThought));
-        shakeButton.onClick.AddListener(() => ShowThought(CurrentGift.Data.ShakeThought));
-        squeezeButton.onClick.AddListener(() => ShowThought(CurrentGift.Data.SqueezeThought));
+
+        shakeButton.onClick.AddListener(() =>
+        {
+            CurrentGift.PlayShake();
+            ShowThought(CurrentGift.Data.ShakeThought);
+        });
+
+        squeezeButton.onClick.AddListener(() =>
+        {
+            CurrentGift.PlaySqueeze();
+            ShowThought(CurrentGift.Data.SqueezeThought);
+        });
 
         CreateGuessButtons();
 
@@ -109,6 +119,18 @@ public class GiftInspectUI : MonoBehaviour
 
         // After the last claim the ending takes over and the player never gets control back.
         SetPlayerControl(!giftManager.AllClaimed);
+    }
+
+    private void OnShakeButton()
+    {
+        CurrentGift.PlayShake();
+        ShowThought(CurrentGift.Data.ShakeThought);
+    }
+
+    private void OnSqueezeButton()
+    {
+        CurrentGift.PlaySqueeze();
+        ShowThought(CurrentGift.Data.SqueezeThought);
     }
 
     private void OnOpenButton()

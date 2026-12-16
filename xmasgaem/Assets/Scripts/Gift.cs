@@ -29,6 +29,9 @@ public class Gift : MonoBehaviour
     public bool IsOpenAnimationFinished { get; private set; }
     public bool IsClaimed { get; private set; }
 
+    public void PlayShake() => animator.SetTrigger("Shake");
+    public void PlaySqueeze() => animator.SetTrigger("Squeeze");
+
     // How the claimed object should sit on a claim slot, relative to the slot's rotation:
     // the content prefab's own root rotation (e.g. a bottle stood upright), or none for the package.
     public Quaternion RestingRotation =>
