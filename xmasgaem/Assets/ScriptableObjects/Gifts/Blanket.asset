@@ -16,6 +16,7 @@ MonoBehaviour:
   weightThought: It's not very heavy
   shakeThought: Nothing
   squeezeThought: Soft I guess
+  openedThought: It's a blanket!
   isFinal: 0
   keepContentRotation: 1
   placeBottomOnSlot: 1

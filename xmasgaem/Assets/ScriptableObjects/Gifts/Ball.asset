@@ -16,4 +16,7 @@ MonoBehaviour:
   weightThought: This feels little light weight
   shakeThought: Something... is it bouncing?
   squeezeThought: Not so soft
+  openedThought: It's a... ball?
   isFinal: 0
+  keepContentRotation: 1
+  placeBottomOnSlot: 1

@@ -16,4 +16,7 @@ MonoBehaviour:
   weightThought: This weights nothing
   shakeThought: Nothing
   squeezeThought: Soft
+  openedThought: I will be wearing this shirt everyday for the rest of my life!
   isFinal: 0
+  keepContentRotation: 1
+  placeBottomOnSlot: 1

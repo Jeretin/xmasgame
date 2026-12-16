@@ -16,4 +16,7 @@ MonoBehaviour:
   weightThought: Light weighted comparing to it's size
   shakeThought: Nothing
   squeezeThought: 'Feels soft and flexible '
+  openedThought: What is this for...?
   isFinal: 0
+  keepContentRotation: 1
+  placeBottomOnSlot: 1

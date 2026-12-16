@@ -16,4 +16,7 @@ MonoBehaviour:
   weightThought: This isn't very heavy
   shakeThought: Rattles
   squeezeThought: It's hard
+  openedThought: What a beautiful bottle! Thank you, grandma!
   isFinal: 0
+  keepContentRotation: 1
+  placeBottomOnSlot: 1

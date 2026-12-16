@@ -16,6 +16,7 @@ MonoBehaviour:
   weightThought: The weight feels inbalanced
   shakeThought: I probably shouldn't shake this...
   squeezeThought: Nothing
+  openedThought: CAT! I have always wanted to have a cat!
   isFinal: 1
   keepContentRotation: 0
   placeBottomOnSlot: 0
