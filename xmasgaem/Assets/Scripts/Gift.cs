@@ -29,6 +29,11 @@ public class Gift : MonoBehaviour
     public bool IsOpenAnimationFinished { get; private set; }
     public bool IsClaimed { get; private set; }
 
+    // How the claimed object should sit on a claim slot, relative to the slot's rotation:
+    // the content prefab's own root rotation (e.g. a bottle stood upright), or none for the package.
+    public Quaternion RestingRotation =>
+        Content != null && data.KeepContentRotation ? data.ContentPrefab.transform.rotation : Quaternion.identity;
+
     public event Action OpenAnimationFinished;
 
     private void Awake()

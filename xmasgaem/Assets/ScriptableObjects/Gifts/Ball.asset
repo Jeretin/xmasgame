@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b771bfde636f794fbfbf9004ea3c7d8, type: 3}
   m_Name: Ball
   m_EditorClassIdentifier: Assembly-CSharp::GiftData
-  contentPrefab: {fileID: 6752786176122560106, guid: 645258c066281e442a99120dcf755f11, type: 3}
+  contentPrefab: {fileID: 5467352704707008105, guid: 25d33b9bd7f3efe4c9fd15785ddaee3c, type: 3}
   weightThought: This feels little light weight
   shakeThought: Something... is it bouncing?
   squeezeThought: Not so soft

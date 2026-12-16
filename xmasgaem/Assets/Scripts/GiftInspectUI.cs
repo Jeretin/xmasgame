@@ -175,7 +175,7 @@ public class GiftInspectUI : MonoBehaviour
         Transform slot = giftManager.ClaimGift(CurrentGift);
 
         if (slot != null)
-            giftHolder.ReleaseTo(slot);
+            giftHolder.ReleaseTo(slot, CurrentGift.RestingRotation, CurrentGift.Data.PlaceBottomOnSlot);
         else
             giftHolder.Release();
 

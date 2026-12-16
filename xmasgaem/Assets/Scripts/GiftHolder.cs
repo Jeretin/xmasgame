@@ -6,6 +6,8 @@ using UnityEngine;
 public class GiftHolder : MonoBehaviour
 {
     [SerializeField] private float moveDuration = 0.35f;
+    [Tooltip("Extra lift above a claim slot, in case part of a model still sinks into the surface.")]
+    [SerializeField] private float surfaceOffset = 0.005f;
 
     private Transform heldGift;
     private Vector3 homePosition;
@@ -55,10 +57,46 @@ public class GiftHolder : MonoBehaviour
         ReleaseTo(homePosition, homeRotation);
     }
 
-    // Puts the gift down at the given spot, e.g. a claim slot.
-    public void ReleaseTo(Transform target)
+    // Puts the gift down on a surface, e.g. a claim slot placed on a shelf.
+    // The slot marks where the bottom of the object goes, not its center.
+    // restingRotation is the object's own rotation on top of the slot's, e.g. to keep a bottle upright.
+    // placeBottomOnSlot off: the pivot goes exactly to the slot, as the slot was placed by hand.
+    public void ReleaseTo(Transform target, Quaternion restingRotation, bool placeBottomOnSlot = true)
     {
-        ReleaseTo(target.position, target.rotation);
+        if (heldGift == null) return;
+
+        Quaternion rotation = target.rotation * restingRotation;
+        Vector3 position = target.position;
+
+        if (placeBottomOnSlot)
+            position += Vector3.up * (PivotHeightAboveBottom(rotation) + surfaceOffset);
+
+        ReleaseTo(position, rotation);
+    }
+
+    // How far the pivot is above the lowest point of the object when it is turned to the given rotation.
+    private float PivotHeightAboveBottom(Quaternion rotation)
+    {
+        Renderer[] renderers = heldGift.GetComponentsInChildren<Renderer>();
+        Quaternion originalRotation = heldGift.rotation;
+
+        // Bounds are in world space, so measure in the rotation the object will land in.
+        heldGift.rotation = rotation;
+
+        bool found = false;
+        float lowest = 0f;
+        foreach (Renderer renderer in renderers)
+        {
+            if (!renderer.enabled || renderer is ParticleSystemRenderer) continue;
+
+            float bottom = renderer.bounds.min.y;
+            lowest = found ? Mathf.Min(lowest, bottom) : bottom;
+            found = true;
+        }
+
+        float height = found ? heldGift.position.y - lowest : 0f;
+        heldGift.rotation = originalRotation;
+        return height;
     }
 
     private void ReleaseTo(Vector3 position, Quaternion rotation)

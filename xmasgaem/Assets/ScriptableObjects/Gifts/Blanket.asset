@@ -12,8 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b771bfde636f794fbfbf9004ea3c7d8, type: 3}
   m_Name: Blanket
   m_EditorClassIdentifier: Assembly-CSharp::GiftData
-  contentPrefab: {fileID: 6752786176122560106, guid: 645258c066281e442a99120dcf755f11, type: 3}
+  contentPrefab: {fileID: 3823562487668682652, guid: 09e3bdd206ae0294c8e040f47400c613, type: 3}
   weightThought: It's not very heavy
   shakeThought: Nothing
   squeezeThought: Soft I guess
   isFinal: 0
+  keepContentRotation: 1
+  placeBottomOnSlot: 1
