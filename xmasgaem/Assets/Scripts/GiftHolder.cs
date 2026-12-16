@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 // Place on an empty child of the player camera. Its position and rotation are where a held gift floats.
 public class GiftHolder : MonoBehaviour
@@ -8,6 +10,12 @@ public class GiftHolder : MonoBehaviour
     [SerializeField] private float moveDuration = 0.35f;
     [Tooltip("Extra lift above a claim slot, in case part of a model still sinks into the surface.")]
     [SerializeField] private float surfaceOffset = 0.005f;
+
+    [Header("Rotating Content")]
+    [Tooltip("Degrees per pixel of mouse drag.")]
+    [SerializeField] private float rotateSpeed = 0.4f;
+    [Tooltip("How quickly the spin stops after letting go. 0 = keeps spinning, high = stops at once.")]
+    [SerializeField] private float spinDamping = 6f;
 
     private Transform heldGift;
     private Vector3 homePosition;
@@ -21,11 +29,27 @@ public class GiftHolder : MonoBehaviour
     private Coroutine moveRoutine;
     private bool isReturning;
 
+    private bool canRotate;
+    private bool hasRotatedThisDrag;
+    private bool isDragging;
+    private Vector2 spinVelocity;
+    private Renderer[] heldRenderers;
+    private Transform viewTransform;
+
+    // Raised once per drag, when the player actually turns the held object.
+    public event Action Rotated;
+
+    private void Awake()
+    {
+        viewTransform = Camera.main != null ? Camera.main.transform : transform;
+    }
+
     public void Hold(Gift gift)
     {
         // A previous gift may still be on its way down; put it in place right away.
         FinishReturnImmediately();
 
+        StopRotating();
         heldGift = gift.transform;
         homePosition = heldGift.position;
         homeRotation = heldGift.rotation;
@@ -49,6 +73,20 @@ public class GiftHolder : MonoBehaviour
 
         heldGift = newHeld;
         SetPhysicsEnabled(false);
+    }
+
+    // Lets the player turn the held object by dragging. Meant for opened content only, not the package.
+    // Turned off again automatically when the object is put down or another gift is picked up.
+    public void SetRotatable(bool rotatable)
+    {
+        if (!rotatable || heldGift == null || isReturning)
+        {
+            StopRotating();
+            return;
+        }
+
+        heldRenderers = heldGift.GetComponentsInChildren<Renderer>();
+        canRotate = true;
     }
 
     // Puts the gift back where it was picked up.
@@ -103,10 +141,85 @@ public class GiftHolder : MonoBehaviour
     {
         if (heldGift == null || isReturning) return;
 
+        StopRotating();
         releasePosition = position;
         releaseRotation = rotation;
         isReturning = true;
         StartMove(releasePosition, releaseRotation, FinishReturn);
+    }
+
+    private void Update()
+    {
+        if (!canRotate || heldGift == null || Mouse.current == null) return;
+
+        Mouse mouse = Mouse.current;
+
+        // A drag must not start on top of a button, so the UI keeps working.
+        if (mouse.leftButton.wasPressedThisFrame)
+        {
+            isDragging = EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject();
+            hasRotatedThisDrag = false;
+        }
+        else if (!mouse.leftButton.isPressed)
+        {
+            isDragging = false;
+        }
+
+        float deltaTime = Mathf.Max(Time.deltaTime, 0.0001f);
+        Vector2 angles;
+
+        if (isDragging)
+        {
+            angles = mouse.delta.ReadValue() * rotateSpeed;
+            spinVelocity = angles / deltaTime;
+
+            // A plain click without moving does not count as turning.
+            if (!hasRotatedThisDrag && angles != Vector2.zero)
+            {
+                hasRotatedThisDrag = true;
+                Rotated?.Invoke();
+            }
+        }
+        else
+        {
+            if (spinVelocity.sqrMagnitude < 0.01f) return;
+
+            spinVelocity *= Mathf.Exp(-spinDamping * deltaTime);
+            angles = spinVelocity * deltaTime;
+        }
+
+        // Turn around the camera's axes so a drag always feels the same, whatever the object's current angle.
+        // Around the visible center, because a model's pivot is often at its bottom.
+        Vector3 center = VisualCenter();
+        heldGift.RotateAround(center, viewTransform.up, -angles.x);
+        heldGift.RotateAround(center, viewTransform.right, angles.y);
+    }
+
+    private Vector3 VisualCenter()
+    {
+        bool found = false;
+        Bounds bounds = default;
+
+        foreach (Renderer renderer in heldRenderers)
+        {
+            if (renderer == null || !renderer.enabled || renderer is ParticleSystemRenderer) continue;
+
+            if (found)
+                bounds.Encapsulate(renderer.bounds);
+            else
+                bounds = renderer.bounds;
+            found = true;
+        }
+
+        return found ? bounds.center : heldGift.position;
+    }
+
+    private void StopRotating()
+    {
+        canRotate = false;
+        isDragging = false;
+        spinVelocity = Vector2.zero;
+        heldRenderers = null;
     }
 
     private void StartMove(Vector3 targetPosition, Quaternion targetRotation, Action onDone)

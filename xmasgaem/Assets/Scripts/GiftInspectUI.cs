@@ -33,6 +33,12 @@ public class GiftInspectUI : MonoBehaviour
     [SerializeField] private PlayerInteractor playerInteractor;
     [SerializeField] private GiftHolder giftHolder;
 
+    [Header("Rotate Hint")]
+    [Tooltip("Shown when opened content is in hand, until the player turns something for the first time.")]
+    [SerializeField] private GameObject rotateHint;
+
+    private bool hasLearnedRotation;
+
     private readonly List<Button> guessButtons = new List<Button>();
 
     public Gift CurrentGift { get; private set; }
@@ -54,6 +60,9 @@ public class GiftInspectUI : MonoBehaviour
 
         if (openButtonLabel == null)
             openButtonLabel = openButton.GetComponentInChildren<TMP_Text>();
+
+        giftHolder.Rotated += OnContentRotated;
+        SetRotateHintVisible(false);
 
         exitButton.onClick.AddListener(OnExitButton);
         openButton.onClick.AddListener(OnOpenButton);
@@ -114,6 +123,8 @@ public class GiftInspectUI : MonoBehaviour
     private void HideView()
     {
         CurrentGift = null;
+        giftHolder.SetRotatable(false);
+        SetRotateHintVisible(false);
         subtitles.Clear();
         panel.SetActive(false);
 
@@ -186,7 +197,13 @@ public class GiftInspectUI : MonoBehaviour
 
         // The package is about to disappear; the content takes its place in hand.
         if (CurrentGift.Content != null)
+        {
             giftHolder.SwapHeld(CurrentGift.Content);
+
+            // Only the content can be turned around, never the package.
+            giftHolder.SetRotatable(true);
+            SetRotateHintVisible(!hasLearnedRotation);
+        }
 
         openButton.interactable = true;
         exitButton.interactable = true;
@@ -202,6 +219,19 @@ public class GiftInspectUI : MonoBehaviour
             giftHolder.Release();
 
         HideView();
+    }
+
+    // Once the player has turned something, they know how; the hint is not shown again.
+    private void OnContentRotated()
+    {
+        hasLearnedRotation = true;
+        SetRotateHintVisible(false);
+    }
+
+    private void SetRotateHintVisible(bool visible)
+    {
+        if (rotateHint != null)
+            rotateHint.SetActive(visible);
     }
 
     private void SetExamineAndGuessInteractable(bool interactable)
